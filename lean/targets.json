@@ -24,6 +24,30 @@
           "value": "这一猜想问，仅凭边长为正及逐边成立的运动方程，能否推出三正则树的边长全局一致。"
         }
       },
+      "review": {
+        "boundary_cases": "Strictly positive incident lengths and degree three give positive denominators. A nonempty connected acyclic graph of degree three is infinite, and the statement uses no boundary condition or uniform positive lower bound.",
+        "correspondence": {
+          "conclusion": "One real constant equals the length of every edge of the assignment. The conjecture is expressed in its original direction as a universal rigidity assertion.",
+          "correspondence": "The graph type, three guarded arrow hypotheses and final existential of the frozen target implement the manuscript’s tree domain, undirected positive setting, all-edge equation and one global constant.",
+          "definitions": "The degree is three. The adjacency guards give undirected edge lengths by symmetry, the two neighbor sums use reciprocals and reciprocal squares, and the edge factor uses the assigned length as the geodesic edge length.",
+          "hypotheses": "A simple tree is cubic, each adjacent length is real, symmetric and positive, and the tree residual vanishes at every edge of the entire graph with no boundary data.",
+          "reviewer": "site-review-zXY6BDtZUPQtbSR5vMYBDEINDWN8i0yWBkhGKpHS-i8",
+          "scope": "The source scope is Conjecture 4 in arXiv v1. Conjecture 3 has an equal-incidence premise at some vertex and ranges over T_q. The two lattice extrema and the complete graph extremum belong to §4.",
+          "source_statement": "Conjecture 4 on printed p. 32, PDF page 33, forbids a nonconstant solution of the tree equations of motion on T₂ with all edge lengths positive."
+        },
+        "dependencies": "The corpus is the fixed arXiv v1, the frozen README and Target.lean, and standard Mathlib graph and real definitions. The later TrureTuring theorem supports a separate proof submission.",
+        "domains": "The graph is a realization of the infinite cubic tree. Lengths are real and are used only on adjacent pairs. Neighbor finsets cover all three neighbors at every vertex.",
+        "evidence": {
+          "audit_sha256": "bb137d3e25342ebb632d32e75e0ed64d676bdacd9afbc389f09e5660a28c090b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1d9531d80e6bceb0536c7fde49b9473bc03ca4bb016e5ab5456c2ea37a6e0d8d"
+        },
+        "nonvacuity": "The cubic tree has edges and the original paper’s positive constant settings solve the equation and satisfy every length hypothesis, including symmetry.",
+        "preparer": "site-publication-b7fe2e0df632d34698092c2967087cae21464ecc",
+        "reviewer": "site-review-zXY6BDtZUPQtbSR5vMYBDEINDWN8i0yWBkhGKpHS-i8",
+        "source_sha256": "4b4b756e544a0ce917835c938251407bb5a29623942d2ef24e24a1e0b45a2d43",
+        "target_digest": "d79a1e4ef2ca838f07fb9f1a63709b8f620c7a120c15e4fe6f9e24d988e6a7e2"
+      },
       "source": {
         "authors": [
           "An Huang",
@@ -37,7 +61,7 @@
         "revision": "b7fe2e0df632d34698092c2967087cae21464ecc",
         "sha256": "4b4b756e544a0ce917835c938251407bb5a29623942d2ef24e24a1e0b45a2d43"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d79a1e4ef2ca838f07fb9f1a63709b8f620c7a120c15e4fe6f9e24d988e6a7e2"
     }
   }

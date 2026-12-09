@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A nonempty finite tree has a vertex of degree at most one, so the tree and degree hypotheses ensure infinitude. Connectivity keeps all edges in the same tree.",
+      "clause": "cubic-tree",
+      "conclusion": "These binders supply the graph on which every admissible length assignment is tested for global constancy.",
+      "definitions": "SimpleGraph with IsTree encodes the underlying tree and the equality of degree to three realizes T₂.",
+      "dependencies": "The graph representation uses Mathlib simple graphs, IsTree and degree. The paper introduces T_q in §3.1.",
+      "hypotheses": "The locally finite and decidable adjacency instances make the finite neighbor sums available. Degree three supplies local finiteness and adjacency is classically decidable.",
+      "nonvacuity": "The infinite cubic tree exists, with one edge toward a chosen root at each nonroot vertex and two extending away, and three edges at the root.",
+      "quantifiers": "The statement on the named tree applies to every realization of the connected acyclic simple graph of degree three at every vertex.",
+      "scope_and_credit": "Huang, Stoica, Xia and Zhong specify T₂ in Conjecture 4, so the formal graph range is the cubic case of their definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict positivity excludes zero-length edges and permits arbitrarily small positive values. Pair values away from the edge set are unrestricted.",
+      "clause": "positive-symmetric-lengths",
+      "conclusion": "Every admissible assignment is an input to the implication from edgewise residual zero to a common edge length.",
+      "definitions": "A real-valued function on ordered pairs represents an undirected edge assignment by agreeing on the two orientations of each edge.",
+      "dependencies": "The edge convention is from §2, lines 156–174 of the paper text. The positive specialization is explicitly in Conjecture 4.",
+      "hypotheses": "Adjacency guards both length hypotheses. The side condition 0 < ell i j imposes the conjecture’s pointwise positivity.",
+      "nonvacuity": "Assigning one fixed positive real length to every edge gives a symmetric positive assignment on the whole graph.",
+      "quantifiers": "The universal length binder ranges over real-valued assignments, with both symmetry and strict positivity required for every adjacent pair.",
+      "scope_and_credit": "The four paper authors formulate an all-positive setting on T₂, with one length per undirected edge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identification concerns adjacent vertices, which are exactly the pairs queried in every reciprocal and in the edge residual.",
+      "clause": "geodesic-edge-length",
+      "conclusion": "The edge factor in the residual is the reciprocal of the assigned length. The neighbor sums use the same identification at each incident edge.",
+      "definitions": "Definition 1 takes the shortest weighted path length. In a positive weighted tree this quantity at adjacent endpoints is their assigned edge length.",
+      "dependencies": "Paper §2 Definition 1 and §3 opening establish the mathematical substitution. The displayed Lean residual directly uses ell.",
+      "hypotheses": "The tree hypothesis gives unique simple paths and positive weights ensure that any added backtracking cannot reduce path length.",
+      "nonvacuity": "Every vertex has three incident edges, so the adjacent-pair identification is exercised throughout any admissible setting.",
+      "quantifiers": "For each adjacent pair i,j, the endpoints have a unique simple path, namely the given edge.",
+      "scope_and_credit": "The geodesic convention comes from the original authors. The predicate uses their tree specialization by substitution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All summand denominators are positive and dVal is positive, so the totalized real division in Lean agrees here with ordinary division.",
+      "clause": "neighbor-sums",
+      "conclusion": "The pair of neighbor sums defines the two endpoint ratios needed to state each edge equation.",
+      "definitions": "cVal uses reciprocal lengths and dVal uses reciprocal squares over the same neighborFinset. The ratio is cVal divided by dVal.",
+      "dependencies": "The formulas are equations (2.4)–(2.5) of the paper with the geodesic edge lengths replaced by assigned lengths on a tree.",
+      "hypotheses": "Local finiteness supplies the indexing finset. Degree three and positivity give three positive terms in the sum defining dVal.",
+      "nonvacuity": "At unit edge lengths the three summands in either sum are all one and both sums equal three at every vertex.",
+      "quantifiers": "For each vertex, both sums run over every adjacent neighbor. The summation variable k in the manuscript corresponds to j in Lean.",
+      "scope_and_credit": "The two sums are the original authors’ definitions. Both are evaluated with the same length assignment and neighbor relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The adjacency guard excludes nonedges. Symmetry of edge length and the exchange of the two endpoint terms give the same equation in either orientation.",
+      "clause": "edge-equation",
+      "conclusion": "The displayed formula sets the complete residual to zero, which is the condition used to test whether the assignment is constant.",
+      "definitions": "tEoM gives the reciprocal edge length times the sum of the two squared endpoint ratios, then subtracts both unsquared ratios.",
+      "dependencies": "The residual agrees with §3.1 equation (3.1) using the ratios from (2.4)–(2.5) and the tree’s geodesic edge-length identity.",
+      "hypotheses": "The same positive symmetric length function is used for the edge factor and the neighbor sums defining its endpoint ratios.",
+      "nonvacuity": "The source explicitly identifies constant positive lengths as solutions. Both ratios then equal the common length and the residual vanishes.",
+      "quantifiers": "Every adjacent pair is subject to residual zero through the quantified hypothesis on line 31 of the frozen target.",
+      "scope_and_credit": "The authors’ tree equation is used for Conjecture 4 on all edges. Its left side is the Lean definition and the target imposes its vanishing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tree is infinite and has no designated finite-region boundary. Neither boundary values nor asymptotic restrictions are imposed.",
+      "clause": "whole-tree-no-boundary",
+      "conclusion": "The equation on the entire tree is the premise from which Conjecture 4 asserts one common length throughout that tree.",
+      "definitions": "The graph binders and the adjacency relation determine the whole domain of each hypothesis. A finite region is absent from the source setting.",
+      "dependencies": "The opening of §5 explicitly states that tEoM is solved for T_q without imposing boundary conditions.",
+      "hypotheses": "The implication uses the tree, degree, symmetry, positive lengths and residual zero. No boundary datum enters the original §5 setting.",
+      "nonvacuity": "The positive constant solutions in §3.1 also satisfy the equations throughout the tree under the unrestricted boundary setting.",
+      "quantifiers": "The target requires the equation for all adjacent pairs of the whole graph and the conclusion covers the same full edge set.",
+      "scope_and_credit": "The authorial scope is §5 without boundary conditions. The constant-boundary uniqueness setting of §3 has its own hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is an edge because the tree is nonempty and cubic. A real constant that equals every edge length is therefore positive.",
+      "clause": "one-global-constant",
+      "conclusion": "The target states the conjectured rigidity. Its negation asserts the existence of an admissible positive solution that is not globally constant.",
+      "definitions": "Constancy means equality of every edge length to one value, equivalent on this nonempty edge set to pairwise equality of edge lengths.",
+      "dependencies": "Paper §2 Definition 8 and §3.1 give the constant-setting convention. §5.2 Conjecture 4 forbids positive nonconstant solutions.",
+      "hypotheses": "The implication assumes the given cubic tree and that the assignment is symmetric, pointwise positive and a solution on every edge.",
+      "nonvacuity": "The original statement includes positive constant solutions as examples, so the issue is whether every positive solution shares their constancy.",
+      "quantifiers": "For each assignment satisfying the preceding hypotheses, a single real c is existentially quantified before the universal edge quantifiers.",
+      "scope_and_credit": "The four authors proposed the positive assertion. The pinned TrureTuring result is separately credited for its refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1d9531d80e6bceb0536c7fde49b9473bc03ca4bb016e5ab5456c2ea37a6e0d8d",
+  "repository": "lean4human/L4H-20261209-184901-76BA-HuangStoicaXiaZhongTreeEquationsNonconstant",
+  "reviewer_operation": "site-review-zXY6BDtZUPQtbSR5vMYBDEINDWN8i0yWBkhGKpHS-i8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript preserves the full Conjecture 4 assertion. Its graph, undirected positive lengths, geodesic identification, neighbor sums, edge residual, whole-tree scope and global constancy follow from §2, §3.1 and §5 in arXiv:2006.06716v1. Each substantive clause is anchored in the manuscript and fixed Lean text. The original authorial assertion and the later formal refutation carry distinct credits.",
+  "source_digest": "4b4b756e544a0ce917835c938251407bb5a29623942d2ef24e24a1e0b45a2d43",
+  "target_id": "proposition"
+}
