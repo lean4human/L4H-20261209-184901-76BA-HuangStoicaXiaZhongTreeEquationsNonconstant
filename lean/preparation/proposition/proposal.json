@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T_2$ be the infinite tree in which every vertex has degree $3$.",
+      "id": "cubic-tree",
+      "lean_fragment": "  ∀ (v : Type) (g : SimpleGraph v) [g.LocallyFinite] [DecidableRel g.Adj],\n    g.IsTree → (∀ i, g.degree i = 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assign a positive real length $\\ell_{ij}=\\ell_{ji}$ to each edge $i\\sim j$.",
+      "id": "positive-symmetric-lengths",
+      "lean_fragment": "    (∀ i j, g.Adj i j → ell i j = ell j i) →\n    (∀ i j, g.Adj i j → 0 < ell i j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For adjacent vertices $i,j$, the geodesic edge length $P_{\\langle ij\\rangle}$ is the assigned length $\\ell_{ij}$.",
+      "id": "geodesic-edge-length",
+      "lean_fragment": "    (ell : v → v → ℝ) (i j : v) : ℝ :=\n  (1 / ell i j) * (HuangTreeEquations.ratio g ell i ^ 2 + HuangTreeEquations.ratio g ell j ^ 2) -\n    HuangTreeEquations.ratio g ell i - HuangTreeEquations.ratio g ell j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$c_i=\\sum_{k\\sim i}\\frac{1}{\\ell_{ik}},\\qquad d_i=\\sum_{k\\sim i}\\frac{1}{\\ell_{ik}^2}.$$",
+      "id": "neighbor-sums",
+      "lean_fragment": "noncomputable def HuangTreeEquations.cVal {v : Type} (g : SimpleGraph v) [g.LocallyFinite]\n    (ell : v → v → ℝ) (i : v) : ℝ :=\n  ∑ j ∈ g.neighborFinset i, 1 / ell i j\n\n/-- The source's sum of reciprocal squared incident edge lengths. -/\nnoncomputable def HuangTreeEquations.dVal {v : Type} (g : SimpleGraph v) [g.LocallyFinite]\n    (ell : v → v → ℝ) (i : v) : ℝ :=\n  ∑ j ∈ g.neighborFinset i, 1 / ell i j ^ 2\n\n/-- The ratio occurring in the tree equation of motion. -/\nnoncomputable def HuangTreeEquations.ratio {v : Type} (g : SimpleGraph v) [g.LocallyFinite]\n    (ell : v → v → ℝ) (i : v) : ℝ := HuangTreeEquations.cVal g ell i / HuangTreeEquations.dVal g ell i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose the following equation holds for every edge $i\\sim j$.\n$$\n\\frac{1}{\\ell_{ij}}\\left(\\left(\\frac{c_i}{d_i}\\right)^2+\\left(\\frac{c_j}{d_j}\\right)^2\\right)\n-\\frac{c_i}{d_i}-\\frac{c_j}{d_j}=0.\n$$",
+      "id": "edge-equation",
+      "lean_fragment": "noncomputable def HuangTreeEquations.tEoM {v : Type} (g : SimpleGraph v) [g.LocallyFinite]\n    (ell : v → v → ℝ) (i j : v) : ℝ :=\n  (1 / ell i j) * (HuangTreeEquations.ratio g ell i ^ 2 + HuangTreeEquations.ratio g ell j ^ 2) -\n    HuangTreeEquations.ratio g ell i - HuangTreeEquations.ratio g ell j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equations hold on the entire tree with no boundary condition.",
+      "id": "whole-tree-no-boundary",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (v : Type) (g : SimpleGraph v) [g.LocallyFinite] [DecidableRel g.Adj],\n    g.IsTree → (∀ i, g.degree i = 3) → ∀ ell : v → v → ℝ,\n    (∀ i j, g.Adj i j → ell i j = ell j i) →\n    (∀ i j, g.Adj i j → 0 < ell i j) →\n    (∀ i j, g.Adj i j → HuangTreeEquations.tEoM g ell i j = 0) →\n    ∃ c, ∀ i j, g.Adj i j → ell i j = c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that there is a real constant $c$ such that $\\ell_{ij}=c$ on every edge.",
+      "id": "one-global-constant",
+      "lean_fragment": "    ∃ c, ∀ i j, g.Adj i j → ell i j = c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b7fe2e0df632d34698092c2967087cae21464ecc",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the authors’ universal conjecture using simple cubic trees, symmetric positive edge lengths, the two finite neighbor sums, and the equation at each edge. It fixes the proposition for either a proof or a refutation.",
+      "credit": "An Huang, Bogdan Stoica, Xuyang Xia and Xiao Zhong proposed Conjecture 4 in arXiv:2006.06716v1, §5.2, printed p. 32. The fixed TrureTuring result supplies the later formal refutation at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The paper asks whether the edge equations of motion force all positive edge lengths on the infinite cubic tree to agree when the equations hold throughout the tree.",
+      "statement": "Let $T_2$ be the infinite tree in which every vertex has degree $3$. Assign a positive real length $\\ell_{ij}=\\ell_{ji}$ to each edge $i\\sim j$. For each vertex $i$, define\n$$c_i=\\sum_{k\\sim i}\\frac{1}{\\ell_{ik}},\\qquad d_i=\\sum_{k\\sim i}\\frac{1}{\\ell_{ik}^2}.$$\nSuppose the following equation holds for every edge $i\\sim j$.\n$$\n\\frac{1}{\\ell_{ij}}\\left(\\left(\\frac{c_i}{d_i}\\right)^2+\\left(\\frac{c_j}{d_j}\\right)^2\\right)\n-\\frac{c_i}{d_i}-\\frac{c_j}{d_j}=0.\n$$\nProve or disprove that there is a real constant $c$ such that $\\ell_{ij}=c$ on every edge.",
+      "title": "Huang–Stoica–Xia–Zhong Conjecture 4 on positive solutions of the tree equations of motion"
+    },
+    "zh": {
+      "contribution": "Lean 目标以三正则简单树为定义域，用对称正实数边长、两个有限邻点和及每条边上的方程表述作者的全称猜想，固定待证明或否证的命题。",
+      "credit": "An Huang、Bogdan Stoica、Xuyang Xia 和 Xiao Zhong 在 arXiv:2006.06716v1 第 5.2 节印刷第 32 页提出猜想 4。后续形式化否证归于 TrureTuring 项目，固定提交为 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5。",
+      "motivation": "论文询问，在无限三正则树上，若每条边都满足运动方程且边长为正，整棵树的边长是否必然相同。",
+      "statement": "设 $T_2$ 是每个顶点的度都为 $3$ 的无限树。给每条边 $i\\sim j$ 赋予正实数边长 $\\ell_{ij}=\\ell_{ji}$。对每个顶点 $i$，定义\n$$c_i=\\sum_{k\\sim i}\\frac{1}{\\ell_{ik}},\\qquad d_i=\\sum_{k\\sim i}\\frac{1}{\\ell_{ik}^2}.$$\n假设每条边 $i\\sim j$ 都满足下式。\n$$\n\\frac{1}{\\ell_{ij}}\\left(\\left(\\frac{c_i}{d_i}\\right)^2+\\left(\\frac{c_j}{d_j}\\right)^2\\right)\n-\\frac{c_i}{d_i}-\\frac{c_j}{d_j}=0.\n$$\n证明或否证以下断言。存在实常数 $c$，使得每条边都满足 $\\ell_{ij}=c$。",
+      "title": "Huang–Stoica–Xia–Zhong 猜想 4（三正则树运动方程的正边长解）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-184901-76BA-HuangStoicaXiaZhongTreeEquationsNonconstant",
+  "review_scope": {
+    "boundary_cases": "Strictly positive incident lengths and degree three give positive denominators. A nonempty connected acyclic graph of degree three is infinite, and the statement uses no boundary condition or uniform positive lower bound.",
+    "correspondence": {
+      "conclusion": "One real constant equals the length of every edge of the assignment. The conjecture is expressed in its original direction as a universal rigidity assertion.",
+      "correspondence": "The graph type, three guarded arrow hypotheses and final existential of the frozen target implement the manuscript’s tree domain, undirected positive setting, all-edge equation and one global constant.",
+      "definitions": "The degree is three. The adjacency guards give undirected edge lengths by symmetry, the two neighbor sums use reciprocals and reciprocal squares, and the edge factor uses the assigned length as the geodesic edge length.",
+      "hypotheses": "A simple tree is cubic, each adjacent length is real, symmetric and positive, and the tree residual vanishes at every edge of the entire graph with no boundary data.",
+      "reviewer": "site-review-zXY6BDtZUPQtbSR5vMYBDEINDWN8i0yWBkhGKpHS-i8",
+      "scope": "The source scope is Conjecture 4 in arXiv v1. Conjecture 3 has an equal-incidence premise at some vertex and ranges over T_q. The two lattice extrema and the complete graph extremum belong to §4.",
+      "source_statement": "Conjecture 4 on printed p. 32, PDF page 33, forbids a nonconstant solution of the tree equations of motion on T₂ with all edge lengths positive."
+    },
+    "dependencies": "The corpus is the fixed arXiv v1, the frozen README and Target.lean, and standard Mathlib graph and real definitions. The later TrureTuring theorem supports a separate proof submission.",
+    "domains": "The graph is a realization of the infinite cubic tree. Lengths are real and are used only on adjacent pairs. Neighbor finsets cover all three neighbors at every vertex.",
+    "nonvacuity": "The cubic tree has edges and the original paper’s positive constant settings solve the equation and satisfy every length hypothesis, including symmetry.",
+    "preparer": "site-publication-b7fe2e0df632d34698092c2967087cae21464ecc",
+    "reviewer": "site-review-zXY6BDtZUPQtbSR5vMYBDEINDWN8i0yWBkhGKpHS-i8",
+    "source_sha256": "4b4b756e544a0ce917835c938251407bb5a29623942d2ef24e24a1e0b45a2d43",
+    "target_digest": "d79a1e4ef2ca838f07fb9f1a63709b8f620c7a120c15e4fe6f9e24d988e6a7e2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "An Huang",
+      "Bogdan Stoica",
+      "Xuyang Xia",
+      "Xiao Zhong"
+    ],
+    "locator": "§5.2, Conjecture 4, p. 32, “There exists no non-constant solution to the tEoM for T₂ with all edge lengths positive.” The opening of §5, p. 27, specifies the setting without boundary conditions.",
+    "path": "README.md",
+    "prior_credit": "An Huang, Bogdan Stoica, Xuyang Xia and Xiao Zhong proposed Conjecture 4 in arXiv:2006.06716v1. The TrureTuring project formalized a full refutation as D5.S3.Geometry.DiscreteGravity.TreeEquationsNonconstantRefutation.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "b7fe2e0df632d34698092c2967087cae21464ecc",
+    "sha256": "4b4b756e544a0ce917835c938251407bb5a29623942d2ef24e24a1e0b45a2d43"
+  },
+  "source_digest": "4b4b756e544a0ce917835c938251407bb5a29623942d2ef24e24a1e0b45a2d43",
+  "sources": {
+    "README.md": {
+      "sha256": "4b4b756e544a0ce917835c938251407bb5a29623942d2ef24e24a1e0b45a2d43"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The source's sum of reciprocal incident edge lengths. -/\nnoncomputable def HuangTreeEquations.cVal {v : Type} (g : SimpleGraph v) [g.LocallyFinite]\n    (ell : v → v → ℝ) (i : v) : ℝ :=\n  ∑ j ∈ g.neighborFinset i, 1 / ell i j\n\n/-- The source's sum of reciprocal squared incident edge lengths. -/\nnoncomputable def HuangTreeEquations.dVal {v : Type} (g : SimpleGraph v) [g.LocallyFinite]\n    (ell : v → v → ℝ) (i : v) : ℝ :=\n  ∑ j ∈ g.neighborFinset i, 1 / ell i j ^ 2\n\n/-- The ratio occurring in the tree equation of motion. -/\nnoncomputable def HuangTreeEquations.ratio {v : Type} (g : SimpleGraph v) [g.LocallyFinite]\n    (ell : v → v → ℝ) (i : v) : ℝ := HuangTreeEquations.cVal g ell i / HuangTreeEquations.dVal g ell i\n\n/-- The tree equation of motion on the edge `ij`. -/\nnoncomputable def HuangTreeEquations.tEoM {v : Type} (g : SimpleGraph v) [g.LocallyFinite]\n    (ell : v → v → ℝ) (i j : v) : ℝ :=\n  (1 / ell i j) * (HuangTreeEquations.ratio g ell i ^ 2 + HuangTreeEquations.ratio g ell j ^ 2) -\n    HuangTreeEquations.ratio g ell i - HuangTreeEquations.ratio g ell j\n\n/-- Huang, Stoica, Xia and Zhong, Conjecture 4 for the infinite cubic tree. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (v : Type) (g : SimpleGraph v) [g.LocallyFinite] [DecidableRel g.Adj],\n    g.IsTree → (∀ i, g.degree i = 3) → ∀ ell : v → v → ℝ,\n    (∀ i j, g.Adj i j → ell i j = ell j i) →\n    (∀ i j, g.Adj i j → 0 < ell i j) →\n    (∀ i j, g.Adj i j → HuangTreeEquations.tEoM g ell i j = 0) →\n    ∃ c, ∀ i j, g.Adj i j → ell i j = c\n",
+    "state": "preparing",
+    "target_digest": "d79a1e4ef2ca838f07fb9f1a63709b8f620c7a120c15e4fe6f9e24d988e6a7e2"
+  },
+  "target_id": "proposition"
+}
