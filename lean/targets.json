@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-184901-76BA-HuangStoicaXiaZhongTreeEquationsNonconstant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T_2$ be the infinite tree in which every vertex has degree $3$. Assign a positive real length $\\ell_{ij}=\\ell_{ji}$ to each edge $i\\sim j$. For each vertex $i$, define\n$$c_i=\\sum_{k\\sim i}\\frac{1}{\\ell_{ik}},\\qquad d_i=\\sum_{k\\sim i}\\frac{1}{\\ell_{ik}^2}.$$\nSuppose the following equation holds for every edge $i\\sim j$.\n$$\n\\frac{1}{\\ell_{ij}}\\left(\\left(\\frac{c_i}{d_i}\\right)^2+\\left(\\frac{c_j}{d_j}\\right)^2\\right)\n-\\frac{c_i}{d_i}-\\frac{c_j}{d_j}=0.\n$$\nProve or disprove that there is a real constant $c$ such that $\\ell_{ij}=c$ on every edge.",
+          "title": "Huang–Stoica–Xia–Zhong Conjecture 4 on positive solutions of the tree equations of motion",
+          "value": "The conjecture asks whether the local edge equations force one global edge length on the cubic tree under positivity alone."
+        },
+        "zh": {
+          "statement": "设 $T_2$ 是每个顶点的度都为 $3$ 的无限树。给每条边 $i\\sim j$ 赋予正实数边长 $\\ell_{ij}=\\ell_{ji}$。对每个顶点 $i$，定义\n$$c_i=\\sum_{k\\sim i}\\frac{1}{\\ell_{ik}},\\qquad d_i=\\sum_{k\\sim i}\\frac{1}{\\ell_{ik}^2}.$$\n假设每条边 $i\\sim j$ 都满足下式。\n$$\n\\frac{1}{\\ell_{ij}}\\left(\\left(\\frac{c_i}{d_i}\\right)^2+\\left(\\frac{c_j}{d_j}\\right)^2\\right)\n-\\frac{c_i}{d_i}-\\frac{c_j}{d_j}=0.\n$$\n证明或否证以下断言。存在实常数 $c$，使得每条边都满足 $\\ell_{ij}=c$。",
+          "title": "Huang–Stoica–Xia–Zhong 猜想 4（三正则树运动方程的正边长解）",
+          "value": "这一猜想问，仅凭边长为正及逐边成立的运动方程，能否推出三正则树的边长全局一致。"
+        }
+      },
+      "source": {
+        "authors": [
+          "An Huang",
+          "Bogdan Stoica",
+          "Xuyang Xia",
+          "Xiao Zhong"
+        ],
+        "locator": "§5.2, Conjecture 4, p. 32, “There exists no non-constant solution to the tEoM for T₂ with all edge lengths positive.” The opening of §5, p. 27, specifies the setting without boundary conditions.",
+        "path": "README.md",
+        "prior_credit": "An Huang, Bogdan Stoica, Xuyang Xia and Xiao Zhong proposed Conjecture 4 in arXiv:2006.06716v1. The TrureTuring project formalized a full refutation as D5.S3.Geometry.DiscreteGravity.TreeEquationsNonconstantRefutation.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "b7fe2e0df632d34698092c2967087cae21464ecc",
+        "sha256": "4b4b756e544a0ce917835c938251407bb5a29623942d2ef24e24a1e0b45a2d43"
+      },
+      "state": "preparing",
+      "target_digest": "d79a1e4ef2ca838f07fb9f1a63709b8f620c7a120c15e4fe6f9e24d988e6a7e2"
+    }
+  }
 }
